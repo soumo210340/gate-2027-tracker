@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>GATE 2027 · Study Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">g</div>
+        <div>
+          <strong>steady</strong>
+          <small>GATE 2027 · CS</small>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">
+          <span>◫</span> Today
+        </button>
+        <button class="nav-item" data-page="syllabus">
+          <span>▤</span> Syllabus
+        </button>
+        <button class="nav-item" data-page="blocks">
+          <span>▦</span> Milestones
+        </button>
+        <button class="nav-item" data-page="revision">
+          <span>↻</span> Revision queue
+        </button>
+        <button class="nav-item" data-page="pyq">
+          <span>⌕</span> PYQ & mistakes
+        </button>
+        <button class="nav-item" data-page="mocks">
+          <span>◷</span> Mock tests
+        </button>
+        <button class="nav-item" data-page="progress">
+          <span>⌁</span> Progress
+        </button>
+        <button class="nav-item" data-page="ai">
+          <span>✧</span> Talk to AI
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-date">
+          <span class="eyebrow">EXAM WINDOW</span>
+          <strong>6–21 Feb</strong>
+          <small>CS slot to be confirmed</small>
+        </div>
+        <button class="nav-item" data-page="settings">
+          <span>⚙</span> Settings & backup
+        </button>
+        <div class="privacy">
+          Saved in this browser<br>
+          Private by default
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu">☰</button>
+        <div class="crumb" id="crumb">YOUR STUDY SPACE <span>/</span> TODAY</div>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
