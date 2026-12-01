@@ -49,6 +49,36 @@ const today = () => {
     },
     accomplishments: [],
   });
+function migrateDiscreteTopicData(data) {
+  const oldId = "Engineering Mathematics|Discrete Mathematics";
+  const newId = "Discrete Mathematics|Discrete Mathematics";
+  let changed = false;
+  if (data.checks?.[oldId]) {
+    data.checks[newId] = { ...data.checks[oldId], ...data.checks[newId] };
+    delete data.checks[oldId];
+    changed = true;
+  }
+  if (data.confidence?.[oldId] !== undefined) {
+    data.confidence[newId] ??= data.confidence[oldId];
+    delete data.confidence[oldId];
+    changed = true;
+  }
+  for (const list of [data.sessions, data.revisions, data.pyqs, data.errors]) {
+    for (const item of list || []) {
+      for (const field of ["topic", "topicId"]) {
+        if (item[field] === oldId) {
+          item[field] = newId;
+          changed = true;
+        }
+      }
+      if (item.subject === "Engineering Mathematics" && item.topic === "Discrete Mathematics") {
+        item.subject = "Discrete Mathematics";
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}
 async function init() {
   D = await (await fetch("syllabus.json")).json();
   try {
@@ -56,6 +86,7 @@ async function init() {
   } catch {
     P = fresh();
   }
+  if (migrateDiscreteTopicData(P)) save();
   if (P.settings.theme === "dark") document.body.classList.add("dark");
   $("#theme").onclick = () => {
     document.body.classList.toggle("dark");
@@ -596,6 +627,7 @@ function importData(e) {
       if (!p.checks || !p.settings) throw Error();
       if (confirm("Replace current tracker data with this backup?")) {
         P = { ...fresh(), ...p };
+        migrateDiscreteTopicData(P);
         save();
         render();
         toast("Backup restored");
